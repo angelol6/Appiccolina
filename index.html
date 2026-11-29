@@ -180,6 +180,74 @@
         .nav-item.active { opacity: 1; transform: scale(1.05); }
         .tab-1 { color: var(--tab-1-color); } .tab-2 { color: var(--tab-2-color); } .tab-3 { color: var(--tab-3-color); } .tab-4 { color: var(--tab-4-color); } .tab-5 { color: var(--tab-5-color); }
         .nav-icon { width: 24px; height: 24px; margin-bottom: 4px; }
+
+        /* --- CALENDARIO DELL'AVVENTO --- */
+        .advent-home-banner { position: relative; overflow: hidden; cursor: pointer; background: linear-gradient(135deg, rgba(239, 10, 26, 0.08) 0%, rgba(212, 175, 55, 0.14) 55%, rgba(0, 129, 255, 0.08) 100%); border: 1px solid rgba(212, 175, 55, 0.35); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .advent-home-banner:active { transform: scale(0.98); }
+        .advent-banner-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+        .advent-banner-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+        .advent-banner-icon { width: 48px; height: 48px; border-radius: 16px; background: var(--union-gradient); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 20px rgba(0, 129, 255, 0.22); font-size: 28px; line-height: 1; }
+        .advent-banner-title { margin: 0 0 3px 0; font-size: 16px; font-weight: 600; color: var(--text-main); }
+        .advent-banner-sub { margin: 0; font-size: 13px; color: var(--text-gray); line-height: 1.3; }
+        .advent-banner-pill { font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.9); color: var(--text-main); border: 1px solid rgba(0,0,0,0.06); white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .advent-banner-pill.pulse { background: var(--union-gradient); color: #fff; border: none; animation: adventGlow 2.2s infinite ease-in-out; }
+        .advent-section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; height: auto; cursor: default; }
+        .advent-section-title-text { font-size: clamp(20px, 5.2vw, 24px); font-weight: 500; line-height: 1.15; letter-spacing: -0.4px; }
+
+        .advent-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-advent-back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.08); background: rgba(255,255,255,0.85); color: var(--text-main); font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; }
+        .btn-advent-back:active { transform: scale(0.96); }
+        .advent-progress-pill { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.85); border: 1px solid rgba(212, 175, 55, 0.35); color: var(--text-main); }
+        .advent-preview-badge { display: none; width: 100%; padding: 8px 12px; margin-bottom: 12px; border-radius: 14px; background: rgba(255, 193, 7, 0.16); border: 1px dashed rgba(180, 130, 0, 0.5); color: #7a5800; font-size: 12px; font-weight: 500; text-align: center; box-sizing: border-box; }
+        .advent-subtitle-card { margin-bottom: 14px; padding: 14px 16px; border-radius: 18px; background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-soft); font-size: 13px; color: var(--text-gray); line-height: 1.4; }
+
+        .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-bottom: 15px; }
+        .advent-box { position: relative; aspect-ratio: 1 / 1.05; border-radius: 18px; padding: 10px 8px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; transition: transform 0.2s ease, box-shadow 0.2s ease; background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.7); box-shadow: var(--shadow-soft); }
+        .advent-box:active { transform: scale(0.95); }
+        .advent-box-num { font-size: 20px; font-weight: 600; line-height: 1; color: var(--text-main); }
+        .advent-box-status { font-size: 10px; font-weight: 500; color: var(--text-gray); text-align: center; line-height: 1.1; }
+        .advent-box-icon { font-size: 16px; line-height: 1; }
+
+        .advent-box.locked { background: rgba(245, 246, 250, 0.65); border-color: rgba(0, 0, 0, 0.06); opacity: 0.78; }
+        .advent-box.locked .advent-box-num { color: var(--text-gray); font-weight: 400; }
+        .advent-box.available { background: linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(255,235,238,0.92) 100%); border: 1.5px solid rgba(239, 10, 26, 0.45); box-shadow: 0 8px 22px rgba(239, 10, 26, 0.16); }
+        .advent-box.available.is-today { animation: adventGlow 2s infinite ease-in-out; }
+        .advent-box.available .advent-box-num { background: var(--union-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .advent-box.available .advent-box-status { color: var(--simo-red); font-weight: 600; }
+        .advent-box.opened { background: linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(235,245,255,0.85) 100%); border: 1px solid rgba(0, 129, 255, 0.25); }
+        .advent-box.opened .advent-box-num { color: var(--angelo-blue); }
+        .advent-box.opened .advent-box-status { color: #34c759; font-weight: 600; }
+
+        .advent-box.day-25 { grid-column: 1 / -1; aspect-ratio: auto; min-height: 78px; flex-direction: row; justify-content: space-between; padding: 16px 20px; background: linear-gradient(135deg, rgba(255, 249, 230, 0.94) 0%, rgba(246, 211, 101, 0.36) 100%); border: 1.5px solid rgba(212, 175, 55, 0.6); box-shadow: 0 10px 28px rgba(212, 175, 55, 0.2); }
+        .advent-box.day-25.locked { opacity: 0.85; background: linear-gradient(135deg, rgba(252, 248, 236, 0.8) 0%, rgba(238, 224, 175, 0.35) 100%); }
+        .advent-box.day-25 .advent-box-num { font-size: 24px; color: #9a7008; -webkit-text-fill-color: #9a7008; background: none; }
+        .advent-box.day-25.available.is-today { animation: adventGoldGlow 2s infinite ease-in-out; }
+        .advent-day25-info { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 3px; flex: 1; margin: 0 14px; }
+        .advent-day25-label { font-size: 15px; font-weight: 600; color: #7a5800; }
+
+        @keyframes adventGlow {
+            0%, 100% { box-shadow: 0 6px 18px rgba(239, 10, 26, 0.16); transform: translateY(0); }
+            50% { box-shadow: 0 10px 26px rgba(239, 10, 26, 0.32); transform: translateY(-2px); }
+        }
+        @keyframes adventGoldGlow {
+            0%, 100% { box-shadow: 0 8px 20px rgba(212, 175, 55, 0.24); transform: translateY(0); }
+            50% { box-shadow: 0 12px 30px rgba(212, 175, 55, 0.45); transform: translateY(-2px); }
+        }
+
+        .advent-modal-card { width: 86%; max-width: 345px; max-height: 82vh; overflow-y: auto; padding: 22px; text-align: center; }
+        .advent-modal-date-pill { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: rgba(0,0,0,0.05); color: var(--text-gray); margin-bottom: 10px; }
+        .advent-modal-date-pill.gold { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); color: #5c3a00; }
+        .advent-modal-title { margin: 0 0 14px 0; font-size: 20px; font-weight: 600; color: var(--text-main); line-height: 1.25; }
+        .advent-polaroid { background: #ffffff; padding: 10px 10px 14px 10px; border-radius: 18px; box-shadow: 0 12px 28px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.05); margin-bottom: 14px; }
+        .advent-polaroid img { width: 100%; max-height: 42vh; object-fit: cover; border-radius: 12px; display: block; }
+        .advent-polaroid-cap { margin: 10px 4px 0 4px; font-size: 14px; color: var(--text-main); line-height: 1.4; }
+        .advent-text-card { background: rgba(255,255,255,0.75); border: 1px solid rgba(0,0,0,0.06); border-radius: 18px; padding: 16px; text-align: left; font-size: 15px; line-height: 1.55; color: var(--text-main); margin-bottom: 14px; }
+        .advent-text-card.quote-style { text-align: center; font-size: 16px; font-weight: 400; background: linear-gradient(135deg, rgba(239, 10, 26, 0.05) 0%, rgba(0, 129, 255, 0.05) 100%); }
+        .advent-text-card.clue-style { background: linear-gradient(135deg, rgba(99, 69, 195, 0.08) 0%, rgba(0, 129, 255, 0.07) 100%); border-color: rgba(99, 69, 195, 0.25); }
+        .advent-text-card.special-style { text-align: center; background: linear-gradient(135deg, rgba(255, 248, 225, 0.95) 0%, rgba(246, 211, 101, 0.28) 100%); border-color: rgba(212, 175, 55, 0.5); }
+        .advent-coupon-preview { position: relative; background: #fff; border-radius: 18px; padding: 16px 16px 16px 20px; text-align: left; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 8px 22px rgba(0,0,0,0.05); margin-bottom: 14px; overflow: hidden; }
+        .advent-coupon-preview::before { content: ''; position: absolute; top: 0; left: 0; width: 6px; height: 100%; background: var(--union-gradient); }
+        .advent-answer-box { background: rgba(0, 129, 255, 0.06); border: 1px solid rgba(0, 129, 255, 0.2); border-radius: 14px; padding: 12px; text-align: left; font-size: 14px; color: var(--text-main); margin-bottom: 12px; }
     </style>
 </head>
 <body>
@@ -283,6 +351,17 @@
         </div>
     </div>
     
+    <div id="modal-advent-day" class="modal-overlay" onclick="chiudiModal('modal-advent-day')">
+        <div class="modal-card advent-modal-card" onclick="event.stopPropagation()">
+            <div id="advent-modal-date-pill" class="advent-modal-date-pill">1 Dicembre</div>
+            <h3 id="advent-modal-title" class="advent-modal-title">Titolo</h3>
+            <div id="advent-modal-body"></div>
+            <div class="modal-btn-row" style="margin-top: 10px;">
+                <button class="modal-btn" onclick="chiudiModal('modal-advent-day')" style="background: rgba(0,0,0,0.06); color: var(--text-gray);">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
     <input type="file" id="input-foto-traguardo" accept="image/*" style="display: none;" onchange="gestisciUploadFotoTraguardo(event)">
 
     <div id="login-screen">
@@ -313,6 +392,18 @@
                         <p class="quote-text gradient-text" id="testo-messaggio">...</p>
                         <span class="quote-author" id="autore-messaggio">da Angelo</span>
                         <div id="sub-messaggio" style="color: var(--text-gray); font-size: 13px; margin-top: 8px; display: none;"></div>
+                    </div>
+                    <div class="widget advent-home-banner" id="advent-home-banner" onclick="apriVistaAvvento()">
+                        <div class="advent-banner-row">
+                            <div class="advent-banner-left">
+                                <div class="advent-banner-icon">🎄</div>
+                                <div>
+                                    <h4 class="advent-banner-title">Calendario dell'Avvento</h4>
+                                    <p class="advent-banner-sub" id="advent-banner-sub">1 - 25 Dicembre 2026</p>
+                                </div>
+                            </div>
+                            <span class="advent-banner-pill" id="advent-banner-pill">Apri</span>
+                        </div>
                     </div>
                     <div class="widget widget-timer" id="easter-egg-2">
                         <div class="widget-header-flex"><h3>Insieme da</h3><div class="btn-switch-timer" onclick="toggleTimerView(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></div></div>
@@ -350,6 +441,23 @@
                 <div id="lista-coupon-riscattabili" class="coupon-list-container active"></div>
                 <div id="lista-coupon-riscattati" class="coupon-list-container"></div>
                 <div id="lista-coupon-creati" class="coupon-list-container"><button class="btn-add-date" onclick="apriModal('modal-add-coupon')" style="margin-top:0;">+ Crea nuovo coupon</button><div id="contenitore-miei-coupon" style="display:flex; flex-direction:column; gap:15px; margin-top:15px;"></div></div>
+            </div>
+
+            <div id="view-advent" class="view-section">
+                <div class="advent-header-bar">
+                    <button class="btn-advent-back" onclick="tornaAllaHomeDaAvvento()">← Home</button>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <button id="btn-advent-remind" class="btn-advent-back" style="display:none; color: var(--angelo-blue);" onclick="inviaPromemoriaAvvento()">🔔 Ricorda a Simo</button>
+                        <span class="advent-progress-pill" id="advent-progress-pill">0 / 25 aperte</span>
+                    </div>
+                </div>
+                <div class="section-title advent-section-title">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#combo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 2l2.4 4.8L20 8l-4 3.9.9 5.6L12 15l-4.9 2.5.9-5.6L4 8l5.6-1.2L12 2z"></path></svg>
+                    <span class="gradient-text advent-section-title-text">Calendario dell'Avvento 2026</span>
+                </div>
+                <div id="advent-preview-badge" class="advent-preview-badge"></div>
+                <div class="advent-subtitle-card" id="advent-subtitle-card">Ogni giorno dal 1° al 25 dicembre si sblocca una piccola sorpresa pensata per noi.</div>
+                <div class="advent-grid" id="advent-grid"></div>
             </div>
         </div>
 
@@ -457,7 +565,7 @@
             } catch (e) { console.warn('[loadAllData] Errore, dati localStorage mantenuti', e); }
         }
 
-        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && utenteAttuale) loadAllData(); });
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && utenteAttuale) { loadAllData(); caricaCalendarioAvvento(); } });
 
         function salvaCoupons() { localStorage.setItem('appiccolina_coupons', JSON.stringify(couponsDati)); syncToSupabase('coupons', { items: couponsDati }); }
 
@@ -588,8 +696,8 @@
             if (resMsg.data && resMsg.data.payload) { customMessages = resMsg.data.payload; }
 
             aggiornaUIFotoProfilo(); document.getElementById('messaggio-orario-container').style.display = 'block'; impostaMessaggioOrario(nome); calcolaTempoTrascorso();
-            realTimeInterval = setInterval(() => { calcolaTempoTrascorso(); controllaTraguardiRaggiunti(); impostaMessaggioOrario(utenteAttuale); }, 60000);
-            mostraTraguardiMisti(); inizializzaRoulette(); inizializzaListe(); inizializzaCoupons(); controllaTraguardiRaggiunti(); loadAllData(); 
+            realTimeInterval = setInterval(() => { calcolaTempoTrascorso(); controllaTraguardiRaggiunti(); impostaMessaggioOrario(utenteAttuale); controllaNotificaAvventoOggi(); }, 60000);
+            mostraTraguardiMisti(); inizializzaRoulette(); inizializzaListe(); inizializzaCoupons(); controllaTraguardiRaggiunti(); loadAllData(); caricaCalendarioAvvento(); 
 
             if (localStorage.getItem('appiccolina_magic_heart') === 'true') { toggleMagicHeart(true, true); }
             loginScreen.style.opacity = '0'; loginScreen.style.transform = 'scale(0.95)';
@@ -606,12 +714,19 @@
 
         /* --- POSTINO NETLIFY (SBLOCCO NOTIFICHE) --- */
         let toastTimeout;
+        function mostraToastLocale(icona, titolo, messaggio) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-icon').innerText = icona || '';
+            toast.querySelector('.toast-title').innerText = titolo || 'Notifica';
+            document.getElementById('toast-message').innerText = messaggio || '';
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 4500);
+        }
+
         function inviaNotificaGenerica(messaggio, tipo = null) {
             const partner = utenteAttuale === 'Simo' ? 'Angelo' : 'Simo';
-            
-            document.getElementById('toast-icon').innerText = ''; document.getElementById('toast-message').innerText = `Notifica inviata a ${partner}: "${messaggio}"`;
-            const toast = document.getElementById('toast-notification'); toast.classList.add('show');
-            clearTimeout(toastTimeout); toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 4000);
+            mostraToastLocale('', 'Notifica Inviata', `Notifica inviata a ${partner}: "${messaggio}"`);
             
             if (ONE_SIGNAL_APP_ID && ONE_SIGNAL_APP_ID.length > 20 && ONE_SIGNAL_APP_ID !== 'APP_ID_ONESIGNAL') {
                 inviaNotificaPush(partner, messaggio, tipo);
@@ -856,7 +971,7 @@
             await syncToSupabase('custom_messages_v2', customMessages);
             
             const partner = utenteAttuale === 'Simo' ? 'Angelo' : 'Simo';
-            inviaNotificaGenerica(`Ha attivato una frase personalizzata per te!`, 'custom_msg');
+            inviaNotificaGenerica(`Ha attivato una frase personalizzata per te!`, 'custom_msg_' + Date.now());
         }
 
         async function eliminaCustomMsg() {
@@ -882,7 +997,7 @@
                 impostaMessaggioOrario(utenteAttuale);
                 await syncToSupabase('custom_messages_v2', customMessages);
                 
-                inviaNotificaGenerica(`Ha risposto alla tua frase personalizzata! Vai a leggere`, 'custom_msg_reply');
+                inviaNotificaGenerica(`Ha risposto alla tua frase personalizzata! Vai a leggere`, 'custom_msg_reply_' + Date.now());
             }
         }
 
@@ -1054,6 +1169,498 @@
                 if (idx !== -1) { couponsDati.splice(idx, 1); salvaCoupons(); renderCoupons(); mostraAlertPersonalizzato("🔧 Reset Coupon Segreto Completato"); } else { mostraAlertPersonalizzato("🎁 Obiettivo Segreto pronto per Simo."); }
             }
         });
+
+        /* --- CALENDARIO DELL'AVVENTO (1 - 25 DICEMBRE 2026) --- */
+        let adventDays = [];
+        let adventServerToday = '';
+        const ADVENT_PREVIEW_STORAGE_KEY = 'appiccolina_advent_preview_state';
+
+        function getAdventPreviewDate() {
+            const val = window.__APPICCOLINA_ENV__ && window.__APPICCOLINA_ENV__.ADVENT_PREVIEW_DATE;
+            return val && /^\d{4}-\d{2}-\d{2}$/.test(val.trim()) ? val.trim() : '';
+        }
+
+        function isAdventPreviewMode() {
+            return Boolean(getAdventPreviewDate());
+        }
+
+        function getLocalRomeDateString() {
+            try {
+                return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+            } catch (e) {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            }
+        }
+
+        function getAdventRealToday() {
+            return adventServerToday || getLocalRomeDateString();
+        }
+
+        function getAdventEffectiveToday() {
+            return getAdventPreviewDate() || getAdventRealToday();
+        }
+
+        function escapeAdventHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatAdventText(str) {
+            return escapeAdventHtml(str).replace(/\n/g, '<br>');
+        }
+
+        function formatAdventDateIt(isoDate) {
+            if (!isoDate) return '';
+            const parts = isoDate.split('-').map(Number);
+            const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+            return dt.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function daysBetweenIso(fromIso, toIso) {
+            const a = fromIso.split('-').map(Number);
+            const b = toIso.split('-').map(Number);
+            const t1 = Date.UTC(a[0], a[1] - 1, a[2]);
+            const t2 = Date.UTC(b[0], b[1] - 1, b[2]);
+            return Math.round((t2 - t1) / 86400000);
+        }
+
+        function getAdventPreviewState() {
+            try { return JSON.parse(localStorage.getItem(ADVENT_PREVIEW_STORAGE_KEY) || '{}'); }
+            catch (e) { return {}; }
+        }
+
+        function saveAdventPreviewState(state) {
+            try { localStorage.setItem(ADVENT_PREVIEW_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function getAdventTypeMeta(type, isDay25) {
+            if (isDay25 || type === 'special') return { icon: '🌟', label: 'Natale' };
+            switch (type) {
+                case 'photo': return { icon: '📸', label: 'Ricordo Foto' };
+                case 'quote': return { icon: '💌', label: 'Dedica' };
+                case 'memory': return { icon: '📖', label: 'Nostro Ricordo' };
+                case 'coupon': return { icon: '🎟️', label: 'Coupon Regalo' };
+                case 'audio': return { icon: '🎵', label: 'Musica / Audio' };
+                case 'question': return { icon: '💬', label: 'Domanda per te' };
+                case 'clue': return { icon: '🔎', label: 'Indizio' };
+                default: return { icon: '🎁', label: 'Sorpresa' };
+            }
+        }
+
+        function getDefaultAdventSkeleton() {
+            const list = [];
+            for (let d = 1; d <= 25; d++) {
+                const dd = String(d).padStart(2, '0');
+                list.push({
+                    day_number: d,
+                    unlock_date: `2026-12-${dd}`,
+                    content_type: d === 25 ? 'special' : 'quote',
+                    secondary_type: null,
+                    title: d === 25 ? 'Buon Natale!' : `Giorno ${d}`,
+                    body_text: null,
+                    secondary_text: null,
+                    media_url: null,
+                    coupon_title: null,
+                    coupon_description: null,
+                    linked_coupon_id: null,
+                    is_opened: false,
+                    opened_at: null,
+                    user_answer: null,
+                    answered_at: null,
+                    is_unlocked: false
+                });
+            }
+            return list;
+        }
+
+        async function caricaCalendarioAvvento() {
+            let loaded = null;
+            try {
+                const { data, error } = await supabaseClient.rpc('get_advent_calendar');
+                if (!error && Array.isArray(data) && data.length > 0) {
+                    loaded = data;
+                    if (data[0].server_today) adventServerToday = data[0].server_today;
+                } else if (error) {
+                    console.warn('[Avvento] RPC non disponibile:', error.message);
+                }
+            } catch (e) {
+                console.warn('[Avvento] Errore caricamento:', e);
+            }
+
+            if (!loaded) loaded = getDefaultAdventSkeleton();
+
+            if (isAdventPreviewMode()) {
+                try {
+                    const res = await fetch('/__local/advent-days.json', { cache: 'no-store' });
+                    if (res.ok) {
+                        const localDays = await res.json();
+                        const prevState = getAdventPreviewState();
+                        loaded = localDays.map(ld => {
+                            const remote = loaded.find(r => r.day_number === ld.day_number) || {};
+                            const sim = prevState[ld.day_number] || {};
+                            return Object.assign({}, remote, ld, {
+                                is_opened: Boolean(remote.is_opened || sim.is_opened),
+                                opened_at: remote.opened_at || sim.opened_at || null,
+                                user_answer: remote.user_answer || sim.user_answer || null,
+                                linked_coupon_id: remote.linked_coupon_id || sim.linked_coupon_id || null
+                            });
+                        });
+                    }
+                } catch (e) {
+                    console.warn('[Avvento] Errore caricamento preview locale:', e);
+                }
+            }
+
+            adventDays = loaded.sort((a, b) => a.day_number - b.day_number);
+            aggiornaBannerAvvento();
+            renderGrigliaAvvento();
+            controllaNotificaAvventoOggi();
+        }
+
+        function controllaNotificaAvventoOggi() {
+            const today = getAdventEffectiveToday();
+            const remindBtn = document.getElementById('btn-advent-remind');
+            const todayAvailable = adventDays.find(d => d.unlock_date === today && !d.is_opened);
+            const anyAvailable = adventDays.find(d => d.unlock_date <= today && !d.is_opened);
+
+            if (remindBtn) {
+                remindBtn.style.display = (utenteAttuale === 'Angelo' && (todayAvailable || anyAvailable)) ? 'inline-flex' : 'none';
+            }
+
+            if (today < '2026-12-01' || today > '2026-12-25') return;
+            if (!todayAvailable) return;
+
+            const toastKey = isAdventPreviewMode() ? `appiccolina_advent_toast_preview_${today}` : 'appiccolina_advent_toast_date';
+            if (localStorage.getItem(toastKey) !== today) {
+                localStorage.setItem(toastKey, today);
+                setTimeout(() => {
+                    mostraToastLocale('🎄', "Calendario dell'Avvento", `È disponibile la casella del ${todayAvailable.day_number} dicembre! Puoi aprirla ora.`);
+                }, 1200);
+            }
+        }
+
+        function inviaPromemoriaAvvento() {
+            const today = getAdventEffectiveToday();
+            const target = adventDays.find(d => d.unlock_date === today && !d.is_opened) || adventDays.find(d => d.unlock_date <= today && !d.is_opened);
+            if (!target) {
+                mostraAlertPersonalizzato('Tutte le caselle disponibili fino ad oggi sono già state aperte!');
+                return;
+            }
+            if (isAdventPreviewMode() && target.unlock_date > getAdventRealToday()) {
+                mostraToastLocale('🔔', 'Modalità Test', `Promemoria simulato per Simo: casella del ${target.day_number} dicembre.`);
+                return;
+            }
+            inviaNotificaGenerica(`Ti ricorda che è disponibile la casella del ${target.day_number} dicembre del Calendario dell'Avvento! 🎄`, `advent_remind_${target.day_number}`);
+        }
+
+        function aggiornaBannerAvvento() {
+            const subEl = document.getElementById('advent-banner-sub');
+            const pillEl = document.getElementById('advent-banner-pill');
+            const progressEl = document.getElementById('advent-progress-pill');
+            const previewBadge = document.getElementById('advent-preview-badge');
+            const subtitleCard = document.getElementById('advent-subtitle-card');
+            if (!subEl || !pillEl) return;
+
+            const today = getAdventEffectiveToday();
+            const openedCount = adventDays.filter(d => d.is_opened).length;
+            if (progressEl) progressEl.innerText = `${openedCount} / 25 aperte`;
+
+            if (previewBadge) {
+                if (isAdventPreviewMode()) {
+                    previewBadge.style.display = 'block';
+                    previewBadge.innerText = `Modalità Test attiva: data simulata ${formatAdventDateIt(today)}`;
+                } else {
+                    previewBadge.style.display = 'none';
+                }
+            }
+
+            pillEl.classList.remove('pulse');
+
+            if (today < '2026-12-01') {
+                const diff = daysBetweenIso(today, '2026-12-01');
+                const msg = diff === 1 ? 'Domani si apre la prima casella!' : `Mancano ${diff} giorni al 1° dicembre`;
+                subEl.innerText = msg;
+                pillEl.innerText = 'Anteprima';
+                if (subtitleCard) subtitleCard.innerText = `${msg}. Dal 1° al 25 dicembre si sbloccherà una casella al giorno!`;
+                return;
+            }
+
+            const hasTodayUnopened = adventDays.some(d => d.unlock_date === today && !d.is_opened);
+            const hasAnyAvailable = adventDays.some(d => d.unlock_date <= today && !d.is_opened);
+
+            if (today <= '2026-12-25') {
+                if (hasTodayUnopened) {
+                    subEl.innerText = `La casella di oggi è pronta · ${openedCount}/25 aperte`;
+                    pillEl.innerText = 'Apri oggi!';
+                    pillEl.classList.add('pulse');
+                } else if (hasAnyAvailable) {
+                    subEl.innerText = `Hai ancora caselle da aprire · ${openedCount}/25`;
+                    pillEl.innerText = 'Apri';
+                } else {
+                    subEl.innerText = `Casella di oggi già aperta · ${openedCount}/25`;
+                    pillEl.innerText = `${openedCount}/25`;
+                }
+                if (subtitleCard) subtitleCard.innerText = `Oggi è il ${formatAdventDateIt(today)}. Apri la tua sorpresa del giorno o rileggi quelle già scoperte.`;
+            } else {
+                subEl.innerText = `${openedCount}/25 ricordi sbloccati · Rivedi il calendario`;
+                pillEl.innerText = 'Rivedi';
+                if (subtitleCard) subtitleCard.innerText = 'Tutte le 25 caselle di questo Natale sono sbloccate: puoi riaprirle quando vuoi.';
+            }
+        }
+
+        function apriVistaAvvento() {
+            const sezioni = document.querySelectorAll('.view-section');
+            sezioni.forEach(s => s.classList.remove('active'));
+            document.getElementById('view-advent').classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
+            caricaCalendarioAvvento();
+        }
+
+        function tornaAllaHomeDaAvvento() {
+            const homeTab = document.querySelector('.nav-item.tab-1');
+            if (homeTab) cambiaTab(homeTab, 'view-home');
+        }
+
+        function renderGrigliaAvvento() {
+            const grid = document.getElementById('advent-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const today = getAdventEffectiveToday();
+            const list = adventDays.length ? adventDays : getDefaultAdventSkeleton();
+
+            list.forEach(day => {
+                const isUnlocked = day.unlock_date <= today;
+                const isToday = day.unlock_date === today;
+                const isDay25 = day.day_number === 25;
+                const meta = getAdventTypeMeta(day.content_type, isDay25);
+
+                let stateClass = 'locked';
+                let icon = '🔒';
+                let statusText = 'Bloccata';
+
+                if (day.is_opened) {
+                    stateClass = 'opened';
+                    icon = meta.icon;
+                    statusText = 'Aperta ✓';
+                } else if (isUnlocked) {
+                    stateClass = 'available' + (isToday ? ' is-today' : '');
+                    icon = isDay25 ? '✨' : '🎁';
+                    statusText = isToday ? 'Oggi!' : 'Apri';
+                } else {
+                    icon = isDay25 ? '🌟' : '❄️';
+                    statusText = `${day.day_number} Dic`;
+                }
+
+                const box = document.createElement('div');
+                box.className = `advent-box ${stateClass}${isDay25 ? ' day-25' : ''}`;
+                box.onclick = () => apriCasellaAvvento(day.day_number);
+
+                if (isDay25) {
+                    const label25 = day.is_opened ? 'Buon Natale! Tocca per rileggere' : (isUnlocked ? 'Il grande giorno è arrivato!' : 'Casella speciale · Si apre il 25 Dicembre');
+                    box.innerHTML = `
+                        <div class="advent-box-num">25</div>
+                        <div class="advent-day25-info">
+                            <span class="advent-day25-label">Natale · 25 Dicembre</span>
+                            <span class="advent-box-status" style="text-align:left;">${label25}</span>
+                        </div>
+                        <div class="advent-box-icon" style="font-size:24px;">${icon}</div>
+                    `;
+                } else {
+                    box.innerHTML = `
+                        <div class="advent-box-icon">${icon}</div>
+                        <div class="advent-box-num">${day.day_number}</div>
+                        <div class="advent-box-status">${statusText}</div>
+                    `;
+                }
+
+                grid.appendChild(box);
+            });
+        }
+
+        async function apriCasellaAvvento(dayNumber) {
+            const idx = adventDays.findIndex(d => d.day_number === dayNumber);
+            if (idx === -1) return;
+            const day = adventDays[idx];
+            const effectiveToday = getAdventEffectiveToday();
+
+            if (day.unlock_date > effectiveToday) {
+                mostraAlertPersonalizzato(`Non sbirciare! ❄️<br><br>Questa casella si apre il <strong>${formatAdventDateIt(day.unlock_date)}</strong>.`);
+                return;
+            }
+
+            if (!day.is_opened) {
+                const realToday = getAdventRealToday();
+                if (isAdventPreviewMode() && day.unlock_date > realToday) {
+                    const prev = getAdventPreviewState();
+                    prev[dayNumber] = Object.assign({}, prev[dayNumber], {
+                        is_opened: true,
+                        opened_at: new Date().toISOString(),
+                        linked_coupon_id: day.content_type === 'coupon' ? `preview-advent-${dayNumber}` : null
+                    });
+                    saveAdventPreviewState(prev);
+                    adventDays[idx] = Object.assign({}, day, prev[dayNumber]);
+                } else {
+                    const { data, error } = await supabaseClient.rpc('open_advent_day', { p_day_number: dayNumber });
+                    if (error) {
+                        mostraAlertPersonalizzato(escapeAdventHtml(error.message || 'Impossibile aprire questa casella ora.'));
+                        return;
+                    }
+                    adventDays[idx] = Object.assign({}, day, data, { is_unlocked: true });
+                    if (data && data.content_type === 'coupon') {
+                        await loadAllData();
+                    }
+                    if (utenteAttuale === 'Simo') {
+                        inviaNotificaGenerica(`Ha aperto la casella del ${dayNumber} dicembre! 🎄`, `advent_open_${dayNumber}`);
+                    }
+                }
+
+                aggiornaBannerAvvento();
+                renderGrigliaAvvento();
+                if (dayNumber === 25 || day.content_type === 'coupon') {
+                    creaCuoriciniVolanti();
+                }
+            }
+
+            mostraModaleAvvento(adventDays[idx]);
+        }
+
+        function buildSpotifyEmbedUrl(url) {
+            if (!url) return null;
+            const match = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/i);
+            if (!match) return null;
+            return `https://open.spotify.com/embed/${match[1].toLowerCase()}/${match[2]}?utm_source=generator`;
+        }
+
+        function mostraModaleAvvento(day) {
+            const pill = document.getElementById('advent-modal-date-pill');
+            const titleEl = document.getElementById('advent-modal-title');
+            const bodyEl = document.getElementById('advent-modal-body');
+            const meta = getAdventTypeMeta(day.content_type, day.day_number === 25);
+
+            pill.className = 'advent-modal-date-pill' + (day.day_number === 25 ? ' gold' : '');
+            pill.innerText = `${formatAdventDateIt(day.unlock_date)} · ${meta.icon} ${meta.label}`;
+            titleEl.innerText = day.title || `Giorno ${day.day_number}`;
+
+            let html = '';
+
+            if (day.content_type === 'photo') {
+                const imgSrc = day.media_url ? escapeAdventHtml(day.media_url) : 'foto_coppia.jpg';
+                html += `
+                    <div class="advent-polaroid">
+                        <img src="${imgSrc}" alt="${escapeAdventHtml(day.title)}">
+                        ${day.body_text ? `<p class="advent-polaroid-cap">${formatAdventText(day.body_text)}</p>` : ''}
+                    </div>
+                `;
+                if (day.secondary_type === 'quote' && day.secondary_text) {
+                    html += `<div class="advent-text-card quote-style">"${formatAdventText(day.secondary_text)}"</div>`;
+                }
+            } else if (day.content_type === 'quote') {
+                html += `<div class="advent-text-card quote-style">${formatAdventText(day.body_text)}</div>`;
+                if (day.secondary_type === 'clue' && day.secondary_text) {
+                    html += `<div class="advent-text-card clue-style"><strong>🔎 Indizio Finale</strong><br><br>${formatAdventText(day.secondary_text)}</div>`;
+                }
+            } else if (day.content_type === 'memory') {
+                html += `<div class="advent-text-card">${formatAdventText(day.body_text)}</div>`;
+            } else if (day.content_type === 'clue') {
+                html += `<div class="advent-text-card clue-style"><strong>🔎 Indizio</strong><br><br>${formatAdventText(day.body_text)}</div>`;
+            } else if (day.content_type === 'special') {
+                html += `<div class="advent-text-card special-style">🌟<br><br>${formatAdventText(day.body_text)}</div>`;
+            } else if (day.content_type === 'coupon') {
+                const cTitle = day.coupon_title || day.title;
+                const cDesc = day.coupon_description || day.body_text || '';
+                const isPreviewOnly = isAdventPreviewMode() && day.unlock_date > getAdventRealToday();
+                html += `
+                    ${day.body_text ? `<p style="font-size:14px; color:var(--text-gray); margin:0 0 12px 0;">${formatAdventText(day.body_text)}</p>` : ''}
+                    <div class="advent-coupon-preview">
+                        <h4 class="coupon-title" style="margin-bottom:6px;">🎟️ ${escapeAdventHtml(cTitle)}</h4>
+                        <p class="coupon-desc" style="margin-bottom:0;">${formatAdventText(cDesc)}</p>
+                    </div>
+                    ${isPreviewOnly ? `<p style="font-size:12px; color:#7a5800; margin:0 0 10px 0;">(In modalità test il coupon non viene aggiunto al DB reale)</p>` : ''}
+                    <button class="btn-riscatta" onclick="vaiAiCouponDaAvvento()">Vedi nei tuoi Coupon</button>
+                `;
+            } else if (day.content_type === 'audio') {
+                html += day.body_text ? `<div class="advent-text-card quote-style">${formatAdventText(day.body_text)}</div>` : '';
+                const url = (day.media_url || '').trim();
+                const embedUrl = buildSpotifyEmbedUrl(url);
+                if (embedUrl) {
+                    html += `<iframe style="border-radius:14px; margin-bottom:10px;" src="${embedUrl}" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+                }
+                if (url && /spotify\.com/i.test(url)) {
+                    html += `<a href="${escapeAdventHtml(url)}" target="_blank" rel="noopener noreferrer" class="btn-riscatta" style="display:block; text-decoration:none; box-sizing:border-box; margin-bottom:8px;">Apri su Spotify 🎵</a>`;
+                } else if (url) {
+                    html += `<audio controls style="width:100%; margin:6px 0 10px 0;"><source src="${escapeAdventHtml(url)}">Il tuo browser non supporta l'audio.</audio>`;
+                } else {
+                    html += `<p style="font-size:13px; color:var(--text-gray);">Nessun file o link audio configurato ancora per questo giorno.</p>`;
+                }
+            } else if (day.content_type === 'question') {
+                html += `<div class="advent-text-card quote-style">${formatAdventText(day.body_text)}</div>`;
+                if (day.user_answer) {
+                    html += `
+                        <div class="advent-answer-box">
+                            <div style="font-size:12px; color:var(--angelo-blue); font-weight:600; margin-bottom:4px;">La tua risposta salvata:</div>
+                            <div>${formatAdventText(day.user_answer)}</div>
+                        </div>
+                    `;
+                }
+                html += `
+                    <textarea id="advent-answer-input" class="modal-input" placeholder="Scrivi qui la tua risposta..." style="resize:none; height:86px; margin-bottom:10px;">${day.user_answer ? escapeAdventHtml(day.user_answer) : ''}</textarea>
+                    <button class="btn-riscatta" onclick="salvaRispostaAvvento(${day.day_number})">${day.user_answer ? 'Aggiorna risposta' : 'Salva risposta 💌'}</button>
+                `;
+            }
+
+            bodyEl.innerHTML = html;
+            apriModal('modal-advent-day');
+        }
+
+        function vaiAiCouponDaAvvento() {
+            chiudiModal('modal-advent-day');
+            const couponTab = document.querySelector('.nav-item.tab-5');
+            if (couponTab) {
+                cambiaTab(couponTab, 'view-coupon');
+                cambiaVistaCoupon('riscattabili');
+            }
+        }
+
+        async function salvaRispostaAvvento(dayNumber) {
+            const input = document.getElementById('advent-answer-input');
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) {
+                mostraAlertPersonalizzato('Scrivi prima una risposta!');
+                return;
+            }
+
+            const idx = adventDays.findIndex(d => d.day_number === dayNumber);
+            if (idx === -1) return;
+            const day = adventDays[idx];
+
+            if (isAdventPreviewMode() && day.unlock_date > getAdventRealToday()) {
+                const prev = getAdventPreviewState();
+                prev[dayNumber] = Object.assign({}, prev[dayNumber], { user_answer: text, answered_at: new Date().toISOString() });
+                saveAdventPreviewState(prev);
+                adventDays[idx] = Object.assign({}, day, prev[dayNumber]);
+                mostraModaleAvvento(adventDays[idx]);
+                return;
+            }
+
+            const { data, error } = await supabaseClient.rpc('save_advent_answer', { p_day_number: dayNumber, p_answer: text });
+            if (error) {
+                mostraAlertPersonalizzato(escapeAdventHtml(error.message || 'Errore durante il salvataggio della risposta.'));
+                return;
+            }
+
+            adventDays[idx] = Object.assign({}, day, data, { is_unlocked: true });
+            mostraModaleAvvento(adventDays[idx]);
+            if (utenteAttuale === 'Simo') {
+                inviaNotificaGenerica(`Ha risposto alla domanda del ${dayNumber} dicembre! 💌`, `advent_answer_${dayNumber}`);
+            }
+        }
     </script>
 </body>
 </html>

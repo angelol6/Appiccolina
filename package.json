@@ -1,0 +1,16 @@
+{
+  "name": "appiccolina",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Appiccolina PWA - Calendario dell'Avvento e strumenti CLI locali",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "advent:sync": "node scripts/sync-advent.js",
+    "advent:read-answers": "node scripts/read-answers.js",
+    "advent:notify": "node scripts/notify-advent.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "dotenv": "^16.4.7"
+  }
+}
