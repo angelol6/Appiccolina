@@ -240,6 +240,7 @@
         .advent-modal-title { margin: 0 0 14px 0; font-size: 20px; font-weight: 600; color: var(--text-main); line-height: 1.25; }
         .advent-polaroid { background: #ffffff; padding: 10px 10px 14px 10px; border-radius: 18px; box-shadow: 0 12px 28px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.05); margin-bottom: 14px; }
         .advent-polaroid img { width: 100%; max-height: 42vh; object-fit: cover; border-radius: 12px; display: block; }
+        .advent-polaroid img.vertical-full { width: 100%; height: auto; max-height: 75vh; object-fit: contain; border-radius: 16px; }
         .advent-polaroid-cap { margin: 10px 4px 0 4px; font-size: 14px; color: var(--text-main); line-height: 1.4; }
         .advent-text-card { background: rgba(255,255,255,0.75); border: 1px solid rgba(0,0,0,0.06); border-radius: 18px; padding: 16px; text-align: left; font-size: 15px; line-height: 1.55; color: var(--text-main); margin-bottom: 14px; }
         .advent-text-card.quote-style { text-align: center; font-size: 16px; font-weight: 400; background: linear-gradient(135deg, rgba(239, 10, 26, 0.05) 0%, rgba(0, 129, 255, 0.05) 100%); }
@@ -1553,7 +1554,7 @@
                 const imgSrc = day.media_url ? escapeAdventHtml(day.media_url) : 'foto_coppia.jpg';
                 html += `
                     <div class="advent-polaroid">
-                        <img src="${imgSrc}" alt="${escapeAdventHtml(day.title)}">
+                        <img src="${imgSrc}" alt="${escapeAdventHtml(day.title)}"${day.day_number === 19 ? ' class="vertical-full"' : ''}>
                         ${day.body_text ? `<p class="advent-polaroid-cap">${formatAdventText(day.body_text)}</p>` : ''}
                     </div>
                 `;
